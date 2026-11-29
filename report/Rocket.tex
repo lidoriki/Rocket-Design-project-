@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{amsmath}
+\usepackage{textcomp}
+\usepackage[official]{eurosym}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{wrapfig}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+\captionsetup{font=small}
+
+% inch sign and centred bold section heading
+\newcommand{\inch}{$''$}
+\newcommand{\hd}[1]{\vspace{1em}\begin{center}\textbf{\large #1}\end{center}\vspace{0.3em}}
+
+% ---------------------------------------------------------------
+% TODO: replace the placeholder URLs below with the real links
+% from your Word document (right-click the link -> Edit hyperlink)
+% ---------------------------------------------------------------
+\newcommand{\urlWildman}{https://wildmanrocketry.com/}
+\newcommand{\urlEuroSpace}{https://eurospacetechnology.com/}
+\newcommand{\urlSierrafox}{https://www.sierrafoxhobbies.com/en/}
+\newcommand{\urlThrustCurve}{https://www.thrustcurve.org/motors/AeroTech/K700W/}
+\newcommand{\urlSilicdyne}{https://silicdyne.net/fluctus/}
+\newcommand{\urlRocketman}{https://www.the-rocketman.com/products/rocketman-ultra-light-high-performance-cd-2-2-parachutes}
+\newcommand{\urlFruity}{https://shop.fruitychutes.com/collections/classic-elliptical-12-to-60/products/24-elliptical-parachute-2-2lb-20fps}
+\newcommand{\urlPlotly}{https://c1ffb8d4-d6a4-47b7-b8d2-ee6e0f3ea076.plotly.app}
+\newcommand{\urlFibermax}{https://www.fibermax.eu/}
+\newcommand{\urlAlfakem}{https://alfakem.gr/}
+
+\begin{document}
+
+% ================= TITLE PAGE =================
+\begin{titlepage}
+\centering
+\vspace*{5cm}
+{\Huge\bfseries Technical Report\par}
+\vspace{1.5cm}
+{\LARGE ASAT recruitment\par}
+\vspace{0.5cm}
+{\Large `Open Rocket' Project technical Report\par}
+\vspace{2cm}
+{\large Christina Chara Lidoriki\par}
+\vspace{0.3cm}
+{\large November 2026\par}
+\end{titlepage}
+
+% ================= INTRODUCTION =================
+\hd{Introduction}
+
+The rocket I designed is 166 cm tall, has an outer diameter of 7.92 cm, and aims for an apogee of 3 km above ground. It features a 33 cm Von Kármán nosecone with a 12.7 cm shoulder, and the airframe consists of a 45 cm upper body tube and an 85 cm lower body tube. The motor of the rocket is the K700W Aerotech solid-propellant motor (White Lightning), which fits inside the RMS 54/2560 motor mount and delivers a total impulse of 2,261 Ns. Inside the nosecone's shoulder fits a 1 kg, 76 cm diameter $\times$ 10 cm length cylindrical cosmic ray and radiation dosimeter.
+
+The coupler connecting the upper and lower body tubes houses the avionics bay, which consists of a battery and the COTS flight computer named ``Fluctus''.
+
+The recovery system relies on a drogue parachute that deploys at apogee and a main parachute that deploys at an altitude of 400 m. At the aft section, there are four trapezoidal fins mounted onto the motor mount tube. The main subsystems are:
+\begin{itemize}[nosep]
+  \item Recovery System
+  \item Propulsion System (Motor)
+  \item Guidance System (Avionics and Telemetry)
+  \item Payload System
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig01_blender_cad.png}
+  \caption{3D Cad design of rocket in blender}
+\end{figure}
+
+The rocket dimensions, total mass, and main performance figures are listed in Table 1.
+
+\begin{table}[H]
+  \centering
+  \caption{Rocket dimensions, mass and performance figures}
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    \textbf{Characteristic} & \textbf{Value} \\
+    \midrule
+    \textbf{Length} & 166cm \\
+    \textbf{Max. Diameter} & 7.92cm \\
+    \textbf{Mass with no motors} & 3415g \\
+    \textbf{Mass with motors} & 5450g \\
+    \textbf{Flight Configuration} & [K700-0] \\
+    \textbf{Total Impulse} & 2,261Ns \\
+    \textbf{Apogee} & 3313m \\
+    \textbf{Max. Velocity} & 367m/s \\
+    \textbf{Max Acceleration} & 189m/$s^2$ \\
+    \textbf{Velocity off rod} & 20.7m/s \\
+    \textbf{Time to apogee} & 23.4s \\
+    \textbf{Static Stability} & 2.44cal \\
+    \textbf{Ground hit velocity} & 4.5m/s \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig02_openrocket_finished.png}
+  \caption{Finished view of Rocket in Open Rocket}
+\end{figure}
+
+% ================= ROCKET DESIGN =================
+\hd{Rocket Design}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig03_openrocket_side.png}
+  \caption{Side view of rocket on open rocket}
+\end{figure}
+
+Nose cone:
+
+\begin{wrapfigure}{r}{0.25\textwidth}
+  \centering
+  \includegraphics[width=0.23\textwidth]{figures/fig04_wildman_nosecone.png}
+  \caption{Wildman rocketry nose cone}
+\end{wrapfigure}
+
+The nose cone measurements were in reference to the 3.12\inch{} (79.2mm) outer diameter fiberglass Von Karman commercial nose cone from \href{\urlWildman}{wildman rocketry.} Its total length is 18\inch{} (457mm), 330mm for the nose cone and 127 mm for the shoulder. The shoulders' outer diameter is just 3\inch{} for the upper body tube to slide onto it. The shoulder is a 3\inch{} D 5\inch{} L cylinder which leaves enough space for a functional 100mm in length payload
+
+Airframe:
+
+The airframe consists of a 450mm upper body tube and an 850mm lower body tube, both following the measurements of the \href{\urlWildman}{Wildman rocketry} 3\inch{} diameter fiberglass airframe. It has an outer diameter of 3.12\inch{}, an inner diameter of 3\inch{} and 0.12\inch{} wall thickness.
+
+Fins:
+
+The rocket has fiberglass trapezoidal fins with the following characteristics:
+
+\begin{center}
+\small
+\begin{tabular}{|p{1.3cm}|p{1.3cm}|p{1.4cm}|p{1.2cm}|p{1.7cm}|p{1.6cm}|p{2.2cm}|p{1.6cm}|}
+\hline
+N. of fins & Root chord & Tip chord & Height & Sweep length & Sweep angle & Fin cross section & Thickness \\
+\hline
+4 & 20cm & 10cm & 3cm & 10.2cm & 59.6\textdegree{} & Rounded & 0.3cm \\
+\hline
+\end{tabular}
+\end{center}
+
+The rocket also has a 7\inch{} in length coupler which slides 3\inch{} into the upper body tube, 3\inch{} in the lower body tube, and in the middle, there is 1\inch{} space for a switch band. Finally, there are several centering rings, bulk plates, eye rings, one main parachute, one drogue parachute, two shock cords and two rail buttons.
+
+% ================= PROPULSION SYSTEM =================
+\hd{Propulsion System}
+
+For the propulsion system, the rocket uses the RMS-54 K700W-PS motor, which utilizes RCSs exclusive `white lighting' aerospace grade composite propellant formulation and produces a bright white flame with lots of dense white smoke. The motor fits inside a 54mm diameter tube (motor mound) and has a reloadable motor system. Its total impulse is 2,261.0Ns and has a 3.5s total burn time.
+
+The propellant type of the motor was chosen for accessibility issues. Liquid bipropellant and monopropellant engines are rarely sold as ``off-the-shelf'' motors, and hybrid motors are relatively harder to buy than solid propellant motors within Europe regulations. The motor I chose (K700W) can be ordered from a specialized European high-power rocketry vendor such as \href{\urlEuroSpace}{EuroSpaceTechnology}. The motor needs a 54/2560 - Aerotech case which can be bought from \href{\urlSierrafox}{sierrafox hobbies} or \href{\urlWildman}{wildman rocketry.}
+All characteristics of the motor are mentioned in the table below (table 2)
+
+\noindent
+\begin{minipage}[t]{0.52\textwidth}
+  \vspace{0pt}
+  \captionof{table}{All motor characteristics from \href{\urlThrustCurve}{thrustcurve.org}}
+  \small
+  \begin{tabular}{|p{3.2cm}|p{3.4cm}|}
+    \hline
+    Manufacturer & AeroTech \\ \hline
+    Designation & K700W \\ \hline
+    Common Name & K700 \\ \hline
+    Motor Type & Reload \\ \hline
+    Delays & P \\ \hline
+    Diameter & 54mm \\ \hline
+    Length & 568mm \\ \hline
+    Total weight & 2,035g \\ \hline
+    Propellant weight & 1,303g \\ \hline
+    Average thrust & 700N \\ \hline
+    Initial Thrust & 966.1N \\ \hline
+    Maximum Trust & 1,617.0N \\ \hline
+    Total Impulse & 2,261Ns \\ \hline
+    Burn Time & 3.5s \\ \hline
+    \hfill $I_{SP}$ \hfill\null & 175s \\ \hline
+    Mass fraction & 0.64 \\ \hline
+    Motor Case & RMS-54/2560 \\ \hline
+    Propellant & White Lighting \\ \hline
+  \end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}
+  \vspace{0pt}
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig05_k_motor_comparison.png}
+  \captionof{figure}{comparison of K700 with other K motors}
+\end{minipage}
+
+\vspace{1em}
+
+The K700W-PS is a Plugged/Smoke motor reload. Plugged reload kits do not utilize a motor-actuated delay or ejection charge, so it must be used in conjunction with a timer, altimeter, or radio-activated recovery system. For this reason, a flight computer, ejection charge hardware with black powder and ematches are installed on the aft and forward Bulk plates that seal the avionics bay.
+
+To accurately explain the motors contribution to the rocket's apogee and maximum velocity we need to first understand the thrust curve, the total and Specific Impulse, the effective exhaust velocity c, the mass ratio of the rocket (MR) and the propellant Mass Fraction ($\zeta$).
+
+% NOTE: the equations in the next four bullets did not extract cleanly
+% from the PDF. They are written here in their standard form -- please
+% compare them against your Word document and adjust if needed.
+\begin{itemize}
+  \item Total impulse $I_{total}$ is found from the trust force integrated over the time of its application:
+  \[
+    I_s = \int_{0}^{t} F\,dt
+  \]
+  This can be calculated from the area under the thrust curve in relation to time with a mathematical approach.
+
+  \item Specific impulse $I_{sp}$ is the total thrust divided by the propellant weight flow rate:  % TODO check wording
+  \[
+    I_{sp} = \frac{F}{\dot{m}\,g_0}
+  \]
+
+  \item Effective exhaust velocity c is the total thrust divided by the propellant mass flow rate:
+  \[
+    c = \frac{F}{\dot{m}} = v_e + \frac{(p_e - p_a)A_e}{\dot{m}}
+  \]
+  Where:\\
+  $p_e$ = pressure of exhausting gases\\
+  $p_a$ = atmospheric pressure\\
+  $A_e$ = exit area of the nozzle
+
+  The effective exhaust velocity depends both on the actual exiting velocity of the gases and the pressure difference between the hot gases and the atmosphere.
+
+  \item Mass Ratio of the rocket MR is the final mass of the rocket divided by the starting mass of the rocket
+  \[
+    MR = \frac{m_f}{m_o}
+  \]
+  The final mass of the rocket can be measured after the motor has burnt all its useful propellant
+
+  \item Propellant mass fraction $\zeta$ is the useful propellant mass divided by the initial mass of the rocket
+  \[
+    \zeta = \frac{m_p}{m_o}
+  \]
+  The useful propellant mass can be calculated by the initial mass minus the final mass of the rocket
+\end{itemize}
+
+To achieve a specific apogee in your mission, we must analyze several factors other than the total impulse of our motor. Below are the main characteristics that influence the final apogee:
+
+\begin{enumerate}
+  \item Thrust Curve
+
+  The thrust curve of a motor shows the force produced by the exhausting propellant over time. A motor that provides high thrust values but also burns quickly, results in high speeds near the launch rod, so the rocket escapes the gravitational pull faster. However, this increased velocity at a low altitude also creates increased atmospheric drag. A motor that delivers its thrust slower and evenly in time faces a much lower atmospheric drag, but the rocket spends more time fighting gravity.
+
+  \item Motor Mass and Propellant Mass Fraction
+
+  Depending on the propellant and the total mass of effective propellant that is expelled from the rocket, we are going to have a different specific impulse. The specific impulse directly shows how `strong' the propellant is. A motor with a low $I_{sp}$ will need more propellant mass to deliver the same trust as a higher $I_{sp}$ motor, which increases the rockets' total mass and results in lower apogees. The motors' casing can also increase the rockets' mass depending on its material.
+
+  The K700W motor I selected for my rocket delivers almost immediately 1000Ns thrust which reassures sufficient off the rod velocity. Later, the thrust smoothly lowers to about 600Ns which doesn't force the rocket to escape the thick atmosphere at very high velocities and atmospheric drag. For a heavy rocket, the initial thrust is necessary to overcome gravity and get moving. Because it is heavy, it won't accelerate to crazy speeds in the thick lower air, so it gets maximum altitude with very little wasted energy.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig06_thrust_curve.png}
+  \caption{Thrust curve of K700W from TrustCurve.org}
+\end{figure}
+
+% ================= AVIONICS AND TELEMETRY =================
+\hd{Avionics and Telemetry}
+
+The COTS flight computer I selected for this project is `Fluctuse', manufactured by the German company \href{\urlSilicdyne}{Silicdyne}.  Fluctuse is a flight computer that covers all the features necessary for a compete high energy rocket flight. Specifically, it includes the following features:
+
+\begin{itemize}
+  \item Even several hundred meters away, Fluctus remains fully connected using its high range radio transmitter and receiver. Via the Steady ground station, connected to the Fluctus Control Center software on a computer or smartphone, you can configure, control and monitor Fluctus.
+  \item Simplified and reliable flight sequencer, which is an integral part of the event management system. It incorporates a countdown timer, multiple air starts capabilities, and a multi-sensor fault-tolerant apogee detection.
+  \item Compact on-board GPS. The GPS receiver enables the module to know its 3D position instantly anywhere on Earth, up to 18km above sea level.
+  \item Two high-resolution 3-axis accelerometers, over a range of $\pm$200G. Used for instant detection of launch, engine burnout, touchdown, and estimate rocket speed in real time.
+  \item Gyro meter enabling Fluctus to measure the rocket's angular speed and calculate its attitude
+  \item Factory-calibrated atmospheric pressure sensor, enabling Fluctus to determine rocket altitude quickly and accurately, up to 19,480m. A velocity lockout function enables the module to operate at speeds above Mach 1, preventing the sequencer from being fooled by supersonic artifacts.
+  \item Black box data recording. Triggered before the flight, the black box continuously records 50 samples per second of module data (altitude, acceleration, status output, GPS coordinates, and more...) for 15 minutes. It also saves various flight and configuration information. Data can then be downloaded via the USB port, analyzed, and exported using the BlackBox Viewer
+  \item 3 pyrotechnic outputs, with continuity detection and an LED indicator. Connected to igniters via a screw terminal block, they provide a 10 Amps current output. These outputs are fully programmable.
+  \item 4 digital outputs. They can be programmed as ON/OFF
+  \item 2 analog inputs are also available for connecting additional analog sensors.
+  \item Fluctus can operate with voltages ranging from 3.4 to 10 volts and features a reverse-polarity protection circuit just behind the power connector. The power stage also features a voltmeter for continuous monitoring of battery voltage.
+  \item On-board RGB LED and buzzer for quick visual and audible feedback of the module status. A monochrome display is soldered to the rear panel, making it easy to view miscellaneous information.
+  \item Advanced software features, such as thrust characterization, dead reckoning, accelerometric apogee detection, RunCam\textsuperscript{TM} remote control, and much more.
+  \item Flexible flight logic. Fluctus manages flight events using the Rule System. It consists of a chain of rules, each of which triggers various outputs or physical actions by following threshold conditions on flight data. This event system handles both simple and complex flights, with multiple parachutes, propulsion stages, payload ejection, and more.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig07_fluctus_faces.png}
+  \caption{fluctus front and rear face}
+\end{figure}
+
+Every high-power rocket's flight computer needs to contain the following electronic components:
+
+\begin{itemize}
+  \item \textbf{Processor / Microcontroller:} Runs the flight software, state-estimation algorithms
+  \item \textbf{Sensors:} Measure motion, altitude, and position (accelerometer, gyroscope), a \textbf{barometric pressure sensor} for altitude, and a \textbf{GPS} receiver for tracking.
+  \item \textbf{Power and Regulation:} Batteries, voltage regulators and power switches that supply steady voltages to sensitive electronics.
+  \item \textbf{Pyrotechnic Drivers:} MOSFETs or relays that ignite ejection/pyro charges for parachute deployment
+  \item \textbf{Memory and Storage:} Onboard flash memory for high-rate flight data logging.
+  \item \textbf{Telemetry and Indicators:} Radio/RF or telemetry transceivers for sending live data to a ground station, alongside LEDs and buzzers for status and recovery signaling.
+\end{itemize}
+
+The avionics Bay consists of the coupler, the plywood sled designed for the flight computer and battery to mound onto, and the Bulk plates at the aft and forward end that seal it with two eye bolts.
+
+% ================= RECOVERY SYSTEM =================
+\hd{Recovery System}
+
+The Recovery system consists of the main parachute, drogue parachute, shock chords, eye bolts, ejection charges and e-matches.
+
+Main parachute:
+
+
+
+The main parachute follows the characteristics of the 72in. (6ft) \href{\urlRocketman}{Rocketman Ultra-Light High-Performance CD 2.2 Parachute}. It has 12 chords, each being 6ft long, and packs into a 2.0\inch{} D and 4.875\inch{} L cylinder which weighs 130.
+
+Drogue parachute:
+
+The drogue parachute follows the characteristics of the 24\inch{} \href{\urlFruity}{classic Elliptical Parachute from fruity chutes.} It has 6 chord lines, a cd of 1.5-1.6, its packed measurements are 1.9\inch{} D and 4.3\inch{} L, and it weighs 62.4g.
+
+The flight computers altimeters cooperate with the recovery system to achieve the rockets safe recovery. At apogee the altimeter signals at the microcontroller which then with the help of pyrotechnic drivers with mosFETs, ignites the e-match and then the deployment charge. The deployment charge is an anodized aluminum ejection charge canister which fills with 3g of black powder for the drogue parachute. The same process happens when the altimeters signal an altitude level of 400m above ground, and the ejection charge uses 8g of black powder.
+
+% ================= FLIGHT SIMULATIONS =================
+\hd{Flight Simulations}
+
+Using the RASAero 2 software for more accurate results in supersonic flight (Match$>$1) we can get the relation between Mach and the center of pressure (Cp) of the rocket.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig08_rasaero_mach_cp.png}
+  \caption{RASAero2 plot of Mach-CP}
+\end{figure}
+
+In Figure 8 we can see that for Mach values from 0 to 1 the center of pressure is constant and after surpassing the transonic region the CP suddenly changes. When the Angle of attack is 0\textdegree{}, the CP increases, while for values between 0\textdegree{} and 4\textdegree{}, the CP decreases.  To investigate this phenomenon further, I exported the CDData of the flight simulation in RASAero2 for various angles of attack (range from 0\textdegree{} to 15\textdegree{}) and made a 3D graph of the three variables in interest (CP- Mach, angle of attack).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig09_cp_3d_plot.png}
+  \caption{3D graph of CP with Mach and angle of attack made in Plotly studio}
+\end{figure}
+
+\begin{center}
+  \textbf{\href{\urlPlotly}{Click for interactive 3D plot app here}}
+\end{center}
+
+We can now clearly see the independence of the CP in subsonic flight as it stays constant for both Mach and angle of attack changes. Furthermore, after the transonic region, we can see the CP gets at its lowest value (46\inch{} from the tip of the Rocket) when the angle of attack is around 7\textdegree{} and its maximum value (48.5\inch{}) at an angle of 0\textdegree{}. The graph above features Match values from 0 to 1.1 (Max. Velocity of the Rocket is 1.087).
+
+For us to determine the contribution of each body part of the rocket to the center of pressure (CP), we can use geometric analysis, as the rocket's total CP is simply the lift-weighted average of all those parts combined.
+
+\[
+  X_{CP,Total} = \frac{\left(C_{N,\,nose+body} \cdot X_{CP,\,nose+body}\right) + \left(C_{N,fins} \cdot X_{CP,fins}\right)}{C_{N,\,nose+body} + C_{N,fins}}
+\]
+
+To simplify the process, I removed the fins on the model in RASAero2 to get the CP in relation to Mach when the only lift forces come from the nosecone and the airframe. With this method, we can compare the CP values from figure 8 (CP = 48) and figure 10 (CP = 7). The finless model has its center of pressure close to the forward section of the rocket, which explains the need for fins to stabilize the rockets' flight.
+
+\[
+  \mathit{Static\ Margin} = \frac{X_{CP,Total} - X_{CG,Total}}{\mathit{Body\ Diameter}}
+\]
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig10_cp_no_fins.png}
+  \caption{CP with Mach plot without the fins -- RASAero2}
+\end{figure}
+
+We can conduct various flight simulations on Open Rocket to see the rockets performance and visually understand when each major flight event takes place.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig11_total_motion.png}
+    \caption{Total Motion vs. Time plot}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig12_vertical_motion.png}
+    \caption{Vertical Motion vs. Time plot}
+  \end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{figures/fig13_stability.png}
+  \caption{Stability vs. Time plot}
+\end{figure}
+
+% ================= MATERIALS =================
+\hd{Materials}
+
+The most used material in this project is fiberglass. The nose cone, 45cm upper body tube, 85cm lower body tube, 3cm switch band, 17.8cm coupler and trapezoid fins are all made with fiberglass. The thickness of our tubes will be 1.5mm to follow the standard ID 3\inch{} OD 3.12\inch{} body tube format. Because importing pre-made G12 fiberglass airframe tubes to Greece incurs high shipping costs, building the airframe from raw composite materials sourced locally is both cost-effective and straightforward. To lay up the entire airframe we will need roughly 2.5 to 3 square meters of fiberglass cloth.  For the raw materials we can easily find commercial products from \href{\urlFibermax}{Fibermax Composites} (Volos) or \href{\urlAlfakem}{Alfakem} (Athens).
+
+The easiest and most accurate way to ensure all cylindrical sections match perfectly is to lay up one continuous tube 133cm long to then separate the upper body tube, switch band and lower body tube. We can start with a 76 mm outer diameter metal cylinder, placed horizontally in a way it can rotate freely. The same can be done for the coupler and nose cone shoulder with a 73mm metal cylinder. For the nose cone we can use a 3D printed 33 cm Von Kármán profile scaled down radially by 1.5 mm to account for the fiberglass wall thickness.
+
+Specific raw materials needed:
+\begin{itemize}
+  \item Woven E-Glass Cloth (\euro{}15 -- \euro{}25)
+  \item Laminating Epoxy Resin (\euro{}35 -- \euro{}50): A 1.5 to 2 kg kit of low-viscosity two-part laminating epoxy.
+  \item Structural Epoxy and Fillers (\euro{}15 -- \euro{}25): Colloidal silica (Aerosil) or structural epoxy adhesive to thicken resin for fillets and bonding internal rings.
+  \item Consumables and Release Agents (\euro{}20 -- \euro{}30): Peel ply fabric, mold release wax and Mylar sheets.
+  \item Molds and Mandrels (\euro{}25 -- \euro{}40)
+\end{itemize}
+
+Steps:
+\begin{itemize}
+  \item Apply three to four coats of mold release wax on metal or a single layer of Mylar film on the metal mandrel
+  \item To reach a wall thickness of 1.5 mm using 200 g/m\textsuperscript{2} cloth, we will need to wrap 6 to 7 layers of single rectangular sheets of fiberglass
+  \item Brush a base coat of mixed epoxy onto the mandrel and then apply a layer of peel ply over the wet laminate
+  \item Leave 24 hours to cure and use a cutting wheel or fine hacksaw to separate each part
+\end{itemize}
+
+We can also reinforce the interior tip of the nose cone with a thickened epoxy and chopped fiberglass plug to handle transonic temperatures and aerodynamic pressure. For the fins, we can use a G10/fiberglass plate and a cutting wheel to create the desired result.
+
+% ================= INDIVIDUAL PART CONNECTIONS =================
+\hd{Individual Part connections}
+
+\begin{enumerate}
+  \item Nose Cone Assembly
+  \begin{itemize}
+    \item Nose Cone and Shoulder connection: The coupler shoulder slides 3 to 4 cm inside the base of the 33 cm Von Karman cone and is permanently bonded with thickened structural epoxy, leaving 12.7 cm protruding outward.
+    \item Nose Cone bulkhead: A circular plywood bulkhead with a central forged eyebolt for the main parachute shock cord is bolted to an internal ring inside the open base of the 12.7 cm shoulder to create a removable connection for accessing the payload.
+    \item Nose Cone Shoulder and Upper Body Tube: The 12.7 cm shoulder slides into the top of the 45 cm upper body tube. It is held in place during boost by 2 or 3 small nylon shear pins tapped through the upper body tube wall into the shoulder. At the main deployment altitude, the black powder charge shears these pins to release the main parachute.
+  \end{itemize}
+
+  \item Upper Body Tube and Avionics Bay Coupler
+  \begin{itemize}
+    \item Switch Band and Avionics Coupler: The 3 cm switch band is epoxied permanently around the center of the coupler.
+    \item Avionics Bay Bulkheads: Two bulkheads, sheal the ends of the coupler. They are held together internally by two all-thread steel rods running the length of the coupler. Both bulkheads have forged eyebolts for the shock cords and the aluminum canisters for the ejection charges.
+    \item Upper Body Tube to Forward Avionics Coupler: The 7.4 cm forward section of the coupler slides into the bottom of the 45 cm upper body tube. This joint is pinned with nylon shear pins for the separation setup.
+  \end{itemize}
+
+  \item Avionics Bay Coupler and Lower Body Tube
+  \begin{itemize}
+    \item Aft Avionics Coupler to Lower Body Tube: The 7.4 cm aft section of the coupler slides into the top of the 85 cm lower body tube. During flight, this joint is secured with 2 or 3 nylon shear pins. At apogee, the drogue ejection charge fires inside the lower body tube, shearing the pins and separating the rocket in half.
+  \end{itemize}
+
+  \item Lower Body Tube, Motor Mount and Fins
+
+  All these connections are permanent bonds designed to survive the thrust of the Aerotech K700W and transonic aerodynamic loads:
+  \begin{itemize}
+    \item Centering Rings and 54 mm Motor Mount Tube: Three centering rings with outer diameter of 76cm and inner diameter of 54.2mm are epoxied along the outside of the 54 mm tube:
+    \item Fins, Motor Mount \& Lower Body Tube: The four trapezoidal fins pass through the end slotted lower body tube wall. The internal fin tabs are epoxied directly on the 54 mm motor mount tube and are sealed in place between the middle and aft centering rings.
+  \end{itemize}
+\end{enumerate}
+
+% ================= PAYLOAD =================
+\hd{Payload}
+
+Inside the nose cone shoulder fits a 1kg, 100mm in length and 76mm in diameter cylindrical cosmic ray and radiation dosimeter. This dosimeter detects high-energy subatomic particles, mainly cosmic-ray muons, electrons, and gamma rays that pass through the rocket, and logs how radiation intensity increases with altitude.
+
+At sea level, the earth's thick atmosphere absorbs most cosmic radiation coming from deep space. When the rocket climbs to 3 km, the thin atmospheric density causes the radiation count rate to increase noticeably.
+
+\end{document}
